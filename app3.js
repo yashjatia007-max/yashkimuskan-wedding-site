@@ -187,7 +187,7 @@ function renderMemories(ph){
 // ======================= CALENDAR / DIRECTIONS =======================
 (function(){
   var loc='Express Inn, Pathardi Phata, Mumbai Agra Road, Ambad, Nashik 422010';
-  var g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent("Yash & Dr. Muskan's wedding")+'&dates=20261120T073000Z/20261121T173000Z&location='+encodeURIComponent(loc)+'&details='+encodeURIComponent('Two days of celebration, 20 & 21 November 2026. Contacts: Yogesh Jatia +91 93248 37375, Umesh Choudhari +91 70201 39769.');
+  var g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent("Yash & Dr. Muskan's wedding")+'&dates=20261120T073000Z/20261121T173000Z&location='+encodeURIComponent(loc)+'&details='+encodeURIComponent('Two days of celebration, 20 & 21 November 2026 · Express Inn, Nashik · yashkimuskan.com');
   var c=$('bCal');if(c)c.href=g;
   var i=$('bIcs');
   if(i)i.addEventListener('click',function(e){

@@ -304,6 +304,7 @@ h1,h2,p{margin:0}
 .crd b{display:block;font-family:'Rozha One',serif;font-weight:400;font-size:clamp(20px,5.4vw,28px);line-height:1.3;color:var(--ivory);text-wrap:balance}
 .contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px;margin:clamp(40px,7vh,64px) auto 0}
 .contact{display:grid;grid-template-rows:auto 2.5em auto;align-items:center;justify-items:center;row-gap:8px;padding:22px 10px 20px;border-radius:14px;text-decoration:none;text-align:center;background:rgba(11,4,7,.62);border:1px solid rgba(244,197,90,.5);color:var(--ivory);transition:transform .3s,box-shadow .3s}
+.contacts.one{grid-template-columns:minmax(0,1fr);max-width:300px}
 .contact:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(255,165,31,.25)}
 .contact span{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.28em;color:var(--rani);padding-left:.28em}
 .contact b{display:flex;align-items:center;justify-content:center;font-family:'Rozha One',serif;font-weight:400;font-size:22px;line-height:1.15}

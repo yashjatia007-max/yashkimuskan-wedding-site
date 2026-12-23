@@ -86,6 +86,8 @@ CREDITS=[('STARRING','Yash Jatia &nbsp;&amp;&nbsp; Dr. Muskan Choudhari'),
 ('LOCATION','Express Inn, Nashik'),
 ('MUSIC','Dhol, DJ and a very loud baraat'),
 ('CHOREOGRAPHY','Everyone, ready or not'),
+('TITLE TRACK','&ldquo;Tu Meri Muskaan&rdquo;<br>an original song'),
+('WEBSITE','Designed &amp; built by Yash Jatia'),
 ('SPECIAL APPEARANCE','You')]
 def credits_html():
     return ''.join(f'<div class="crd rv" style="--i:{i%2}"><span>{a}</span><b>{b}</b></div>' for i,(a,b) in enumerate(CREDITS))

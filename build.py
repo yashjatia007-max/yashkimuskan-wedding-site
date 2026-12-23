@@ -4,6 +4,18 @@ import gen3 as g
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
+# ---- SHOWCASE MODE (23 Dec 2026): site frozen as guests saw it on 19 Nov, with Yash's enquiry card ----
+FREEZE_AT = '2026-11-19T10:00:00+05:30'   # set to None to run on the real clock again
+WA_NUMBER = '919819771020'            # digits only, with country code, e.g. 9715XXXXXXXX
+import urllib.parse as _u
+WA_TEXT = "Hi Yash! I saw yashkimuskan.com and I'd love a website like this for our wedding."
+WA_LINK = 'https://wa.me/' + WA_NUMBER + '?text=' + _u.quote(WA_TEXT)
+FREEZE_JS = ('' if not FREEZE_AT else
+  "<script>/* showcase: the page's clock is frozen at " + FREEZE_AT + " and ticks forward from there */"
+  "(function(){var F=new Date('" + FREEZE_AT + "').getTime(),R=Date,t0=R.now();function N(){return F+(R.now()-t0);}"
+  "function D(){if(!arguments.length)return new R(N());return new(Function.prototype.bind.apply(R,[null].concat([].slice.call(arguments))))();}"
+  "D.prototype=R.prototype;D.now=N;D.parse=R.parse;D.UTC=R.UTC;window.Date=D;})();</script>\n")
+
 couple = open(os.path.join(HERE, 'assets/couple_webp.datauri')).read().strip()
 dance = open(os.path.join(HERE, 'assets/dance_webp.datauri')).read().strip()
 body = open(os.path.join(HERE, 'body3.html')).read()
@@ -20,7 +32,8 @@ body = (body.replace('{{STICKER}}', g.sticker())
             .replace('{{FRAMES}}', g.frames_html())
             .replace('{{CREDITS}}', g.credits_html())
             .replace('{{COUPLE}}', couple)
-            .replace('{{DANCE}}', dance))
+            .replace('{{DANCE}}', dance)
+            .replace('{{WA_LINK}}', WA_LINK.replace('&','&amp;')))
 
 head = '''<!DOCTYPE html>
 <html lang="en" class="nojs">
@@ -50,7 +63,7 @@ head = '''<!DOCTYPE html>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{{JSONLD}}</script>
 <meta name="theme-color" content="#0A0308">
-<script>document.documentElement.className='js';</script>
+''' + FREEZE_JS + '''<script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Bebas+Neue&family=Yatra+One&family=Yellowtail&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
